@@ -300,13 +300,16 @@ h2{font-size:clamp(38px,4.200vw,68px);line-height:1.12}
 .po-s{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}.po-s .pic{width:100%;aspect-ratio:1}
 
 .yard{padding-top:clamp(66px,8vw,130px)}
-.ya-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.100fr);gap:14px clamp(34px,6vw,100px);align-items:end}
-.tramp{position:relative;display:block;width:100%;height:clamp(440px,74svh,720px);margin-top:clamp(26px,3vw,44px);border-radius:20px;overflow:hidden;background:#a9d8e4;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-.tramp canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.tramp .say{position:absolute;inset:18px 18px auto auto;padding:9px 22px;border-radius:99px;background:rgba(255,255,255,.92);color:var(--ink);font-size:21px;font-weight:700}
-.ya-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.200vw,18px);margin-top:clamp(10px,1.200vw,18px)}
-.ya-g .pic{width:100%;grid-column:span 2;aspect-ratio:1.350}
-.ya-n{margin-top:22px;font-size:21px;text-wrap:pretty}
+.yd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.850fr);align-items:stretch}
+.yd-t{order:-1;padding-inline-start:var(--gutter);padding-inline-end:clamp(26px,3.500vw,60px);align-self:center}
+.yd-t .lead{margin-top:10px}
+.yd-l{display:grid;margin-top:clamp(16px,2.200vw,32px)}
+.yd-l button{position:relative;padding:clamp(8px,1.200svh,13px) 0;text-align:start;font-family:var(--title);font-weight:700;font-size:clamp(24px,2.050vw,33px);line-height:1.2;color:#7c5a4e;border-bottom:1.500px solid var(--line);transition:color .25s,padding .3s var(--ease)}
+.yd-l button::before{content:"";position:absolute;inset-inline-start:0;top:50%;width:0;height:4px;margin-top:-1px;background:var(--clay);transition:width .3s var(--ease)}
+.yd-l [aria-pressed=true]{color:var(--ink);padding-inline-start:54px}.yd-l [aria-pressed=true]::before{width:38px}
+@media (hover:hover){.yd-l button:hover{color:var(--ink)}}
+.yd-p{position:relative;display:block;width:100%;height:min(86svh,58vw);min-height:520px;overflow:hidden;background:var(--mist);cursor:zoom-in}
+.yd-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s var(--ease)}.yd-p img.on{opacity:1}
 
 .house{margin-top:clamp(66px,8vw,130px)}
 .ho-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(10px,1.200vw,18px)}
@@ -329,8 +332,10 @@ h2{font-size:clamp(38px,4.200vw,68px);line-height:1.12}
 @media (max-width:1100px){.h-t{padding-left:104px}}
 @media (max-width:900px){
   .vi-t,.vi-g .a,.vi-g .b{grid-column:1/-1;grid-row:auto}.vi-g .a{aspect-ratio:1.400}
-  .pool,.ya-h,.ar-g{grid-template-columns:minmax(0,1fr)}.po-a{min-height:0;height:62vw}.po-t{padding:34px var(--gutter) 50px}.po-s .pic{aspect-ratio:1.400}
+  .pool,.yd,.ar-g{grid-template-columns:minmax(0,1fr)}.po-a{min-height:0;height:62vw}.po-t{padding:34px var(--gutter) 50px}.po-s .pic{aspect-ratio:1.400}
   .ho-t{grid-column:1/-1;padding:20px var(--gutter)}.ho-g .b,.ho-g .c{grid-column:span 6}.ho-g .a{height:62vw}
+  .yd-t{display:contents}.yd-t h2{order:-3;padding-inline:var(--gutter)}.yd-t .lead{order:-2;padding-inline:var(--gutter)}.yd-p{order:-1;height:64vw;min-height:0;margin-top:22px}
+  .yd-l{grid-template-columns:1fr 1fr;column-gap:26px;margin:14px var(--gutter) 0}
 }
 @media (max-width:900px) and (orientation:portrait),(max-width:760px){
   .hero .slides{bottom:250px}.ridge{height:100px;bottom:240px}
@@ -343,8 +348,7 @@ h2{font-size:clamp(38px,4.200vw,68px);line-height:1.12}
   .he-b{font-size:23px}
   .h-s{padding-left:0}.h-s p{font-size:19px;padding-left:46px}.hero-act{margin-inline-end:72px;margin-top:14px}.hero-act .line{display:none}.hero-act .btn{flex:1}
   .hero .slides{bottom:264px}.ridge{bottom:254px;height:84px}.h-t{min-height:256px}
-  .tramp{width:calc(100% + 2*var(--gutter) - 16px);margin-inline:calc(8px - var(--gutter));height:min(70svh,560px)}.tramp .say{font-size:19px}
-  .ya-g .pic{grid-column:span 3}
+  .yd-l button{font-size:21px;padding:12px 0}.yd-l [aria-pressed=true]{padding-inline-start:26px}.yd-l [aria-pressed=true]::before{width:18px}
   .ro-g{grid-template-columns:minmax(0,1fr)}.ro-g .pic{height:58vw}
   .around li{font-size:19px}
 }

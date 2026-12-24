@@ -5,6 +5,6 @@
 - אתר סטטי בלי התקנה: פותחים את `index.html`.
 - הטקסטים והתמונות מהמודעה של המקום: https://www.weekend.co.il/villas/negev-palace
 - הטלפון והוואטסאפ נמצאים בראש הקובץ `js/main.js`, תחת `BIZ`.
-- הטרמפולינה המצוירת נמצאת בסוף `js/main.js`. כל הציור שלה בקוד, בלי תמונות.
+- הרשימה של החצר נמצאת ב-`index.html`, בתוך `.yd`. כל כפתור מפנה לתמונה שלו ב-`data-k`, והקוד שלה בסוף `js/main.js`.
 - האתר מסומן `noindex` ו-`robots.txt` חוסם מנועי חיפוש.
 - הגופנים: Tinos ו-Assistant, ברישיון OFL (`fonts/LICENSE.txt`).

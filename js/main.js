@@ -363,60 +363,12 @@ new IntersectionObserver(([e]) => $(".head").classList.toggle("solid", !e.isInte
 // runs once the part is near, and then again with every scroll
 const follow = (el, fn) => near(el, () => { let due = 0; const go = () => { due = due || requestAnimationFrame(() => { due = 0; fn(); }); }; addEventListener("scroll", go, { passive: true }); addEventListener("resize", go); fn(); });
 
-// ---------- the trampoline: jump higher and the desert opens behind the fence ----------
+// ---------- the yard: choose from the list, and the big photo changes ----------
 (() => {
-  const box = $(".tramp"), cv = $("canvas", box), say = $(".say", box), c = cv.getContext("2d");
-  const MAT = 0.9, GR = 7.8, VMAX = 14, D = 5;                    // meters; the jumper is five meters from the eye
-  let W = 0, H = 0, F = 0, HZ = 0, z = MAT, v = 2.4, cam = 1.65, spin = 0, turn = 0, want = 0, now = 0, last = 0, run = false, seen = false, started = false, word = "";
-  const hill = (seed, amp) => (x) => Math.sin(x * 2.1 + seed) * amp * 0.5 + Math.sin(x * 5.3 + seed * 2.7) * amp * 0.32 + Math.sin(x * 11.7 + seed * 5.1) * amp * 0.18;
-  const near1 = hill(1.3, 1.1), far1 = hill(4.2, 1.3), moab = hill(2.4, 6);
-  const Y = (h, d) => HZ + ((cam - h) * F) / d, X = (x) => W / 2 + (x * F) / D;
-  const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; if (!W) return; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); HZ = H * 0.43; F = Math.min(H * 0.9, W * 0.98); draw(); };
-  const land = (f, h, d, col) => { c.beginPath(); c.moveTo(0, H); for (let i = 0; i <= 60; i++) { const x = i / 60; c.lineTo(x * W, Y(h + f(x * Math.min(3.4, W / 330)), d)); } c.lineTo(W, H); c.fillStyle = col; c.fill(); };
-  const draw = () => {
-    const sky = c.createLinearGradient(0, 0, 0, HZ + 40); sky.addColorStop(0, "#6fbfd8"); sky.addColorStop(0.62, "#cfe9e6"); sky.addColorStop(1, "#fbe0b6"); c.fillStyle = sky; c.fillRect(0, 0, W, H);
-    c.beginPath(); c.arc(W * 0.22, HZ * 0.42, Math.min(W, H) * 0.055, 0, 7); c.fillStyle = "#fff6da"; c.fill();
-    // the far mountains, the sea, and two rows of hills
-    land(moab, 15, 240, "#b98a93"); c.fillStyle = "#1f97a8"; c.fillRect(0, Y(0, 230), W, H); c.fillStyle = "rgba(255,255,255,.5)"; c.fillRect(0, Y(0, 230), W, Math.max(1, F * 0.004));
-    land(far1, 3.5, 60, "#c0785a"); land(near1, 2.6, 26, "#dda169"); c.fillStyle = "#ecc48c"; c.fillRect(0, Y(0, 24), W, H);
-    for (let i = 0; i < 14; i++) { const d = 11 + ((i * 7.31 + i * i * 0.7) % 11), x = ((i * 0.618 + 0.07) % 1) * W, r = F / d; c.beginPath(); c.ellipse(x, Y(0.25, d), r * 0.55, r * 0.34, 0, 0, 7); c.fillStyle = i % 3 ? "#8b9a57" : "#a7793f"; c.fill(); }
-    // the bamboo fence and the lawn
-    const ft = Y(2.2, 9), fb = Y(0, 9);
-    if (ft < H) { c.fillStyle = "#e2bd72"; c.fillRect(0, ft, W, fb - ft); c.fillStyle = "rgba(120,78,24,.34)"; const s = Math.max(6, F / 62); for (let x = 0; x < W; x += s) c.fillRect(x, ft + ((x * 7.3) % 5), 1.6, fb - ft); c.fillStyle = "rgba(120,78,24,.45)"; c.fillRect(0, ft + (fb - ft) * 0.2, W, 3); c.fillRect(0, ft + (fb - ft) * 0.72, W, 3); }
-    if (fb < H) { const g = c.createLinearGradient(0, fb, 0, fb + F * 0.7); g.addColorStop(0, "#4f8f3a"); g.addColorStop(1, "#76b24a"); c.fillStyle = g; c.fillRect(0, fb, W, H - fb); }
-    // the poles, the trampoline and the cords
-    const m = F / D, R = 1.75 * m, my = Y(MAT, D), ry = Math.min(R * 0.9, Math.max(5, (R * (cam - MAT)) / D)), dip = z < MAT ? (MAT - z) * m : 0;
-    c.lineCap = "round"; c.lineWidth = m * 0.09; c.strokeStyle = "#44545c"; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(X(s * 2.05), Y(0, D)); c.lineTo(X(s * 2.05), Y(4.6, D)); c.stroke(); }
-    if (my - ry < H) {
-      c.lineWidth = m * 0.07; c.strokeStyle = "#2f3d44"; for (const s of [-0.95, -0.42, 0.42, 0.95]) { c.beginPath(); c.moveTo(X(1.75 * s), my + ry * 0.4); c.lineTo(X(1.75 * s), Y(0, D) + ry * 0.5); c.stroke(); }
-      c.beginPath(); c.ellipse(W / 2, my, R, ry, 0, 0, 7); c.fillStyle = "#1f6f8b"; c.fill();
-      c.beginPath(); c.ellipse(W / 2, my + dip * 0.25, R * 0.84, ry * 0.82 + dip * 0.3, 0, 0, 7); c.fillStyle = "#2b2f36"; c.fill();
-    }
-    const fy = Y(z, D), wy = fy - m * 0.62; c.lineWidth = Math.max(1.5, m * 0.03); c.strokeStyle = "#f3b233"; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(X(s * 2.05), Y(4.55, D)); c.lineTo(W / 2 + s * m * 0.13, wy); c.stroke(); }
-    // the jumper
-    const air = z > MAT + 0.15, up = v > 0, bend = z < MAT ? Math.min(0.2, (MAT - z) * 0.6) : 0, L = (x1, y1, x2, y2, w, col) => { c.lineWidth = w * m; c.strokeStyle = col; c.beginPath(); c.moveTo(x1 * m, y1 * m); c.lineTo(x2 * m, y2 * m); c.stroke(); };
-    c.save(); c.translate(W / 2, wy + bend * m); c.rotate(spin); const k = air ? (up ? 0.06 : 0.2) : 0.1, a = air ? (up ? -0.62 : -0.3) : 0.1;
-    L(-0.06, 0.08, -k - 0.02, 0.56 - bend * 2, 0.13, "#24506e"); L(0.06, 0.08, k + 0.02, 0.56 - bend * 2, 0.13, "#24506e"); L(-k - 0.02, 0.58 - bend * 2, -k - 0.08, 0.59 - bend * 2, 0.1, "#fff"); L(k + 0.02, 0.58 - bend * 2, k + 0.08, 0.59 - bend * 2, 0.1, "#fff");
-    L(-0.1, -0.3, -0.4, -0.3 + a * 0.7, 0.09, "#e8b48c"); L(0.1, -0.3, 0.4, -0.3 + a * 0.7, 0.09, "#e8b48c"); L(0, -0.24, 0, 0.02, 0.3, "#ef5a3c"); L(-0.14, 0.05, 0.14, 0.05, 0.06, "#f3b233");
-    c.beginPath(); c.arc(0, -0.62 * m, 0.17 * m, 0, 7); c.fillStyle = "#e8b48c"; c.fill(); c.beginPath(); c.arc(0, -0.65 * m, 0.18 * m, Math.PI, 0); c.fillStyle = "#4a2a1c"; c.fill(); c.restore();
+  const box = $(".yd"), big = $(".yd-p", box), imgs = $$("img", big), names = $$(".yd-l button", box), order = names.map((b) => b.dataset.k);
+  const show = (k) => {
+    names.forEach((b) => b.setAttribute("aria-pressed", b.dataset.k === k)); imgs.forEach((i) => i.classList.toggle("on", i.dataset.k === k));
+    const at = order.indexOf(k); big.dataset.open = [...order.slice(at), ...order.slice(0, at)].join(","); big.setAttribute("aria-label", "הגדלה: " + PHOTOS[k][2]);
   };
-  const tell = () => { const t = !started ? "לוחצים כדי לקפוץ" : cam > 8 ? "הנה ים המלח" : cam > 5 ? "רואים את ההרים" : cam > 2.9 ? "מעל הגדר" : "לוחצים כשהרגליים למטה"; if (t !== word && (v <= 0 || cam > 2.9 || !started)) { word = t; say.textContent = t; } };
-  const step = (dt) => {
-    now += dt; const was = z;
-    if (z < MAT) v += (90 * (MAT - z) - GR) * dt; else v -= GR * dt;
-    z += v * dt;
-    if (was < MAT && z >= MAT && v > 0) { const good = now - want < 0.75; v = good ? Math.min(VMAX, Math.max(v, 3.2) + 1.9) : Math.max(started ? 2.4 : 1.6, v * 0.8); if (good) want = -9; }
-    if (turn > 0) { const s = Math.min(turn, dt * 9); turn -= s; spin += s; if (turn <= 0) spin = 0; }
-    cam += (Math.max(1.65, z + 0.75) - cam) * Math.min(1, dt * 9); if (z < MAT + 0.4 && turn <= 0) spin = 0;
-  };
-  const loop = (t) => { if (!run) return; const dt = Math.min(0.034, last ? (t - last) / 1000 : 0.016); last = t; for (let i = 0; i < 4; i++) step(dt / 4); draw(); tell(); box.dataset.cam = cam.toFixed(1); box.dataset.z = z.toFixed(2); box.dataset.v = v.toFixed(2); requestAnimationFrame(loop); };
-  const go = () => { const r = seen && (started || !reduce); if (r && !run) { run = true; last = 0; requestAnimationFrame(loop); } else if (!r) run = false; };
-  const press = () => {
-    if (!started) { started = true; go(); want = now + 0.3; return; }
-    const left = z <= MAT ? 0 : (v + Math.sqrt(v * v + 2 * GR * (z - MAT))) / GR;
-    if (left < 0.34) want = now; else if (z > 1.9 && turn <= 0) turn = Math.PI * 2;
-  };
-  box.addEventListener("pointerdown", press); box.addEventListener("keydown", (e) => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); press(); } });
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }, { threshold: 0.2 }).observe(box);
-  new ResizeObserver(size).observe(cv); size();
+  names.forEach((b) => (b.onclick = () => show(b.dataset.k)));
 })();

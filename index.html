@@ -13,7 +13,7 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="img/photos/view.webp">
 <link rel="preload" as="font" type="font/woff2" href="fonts/tinos-hebrew-700-normal.woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=20261224-135142">
+<link rel="stylesheet" href="css/style.css?v=20261224-154254">
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
@@ -64,16 +64,11 @@
     <div class="po-s"><button type="button" class="pic " data-open="spa" aria-label="הגדלה: הג&#x27;קוזי על הדק"><img src="img/photos/spa.webp" width="1600" height="847" alt="הג&#x27;קוזי על הדק" loading=lazy></button><button type="button" class="pic " data-open="pool-2" aria-label="הגדלה: שולחן ליד הבריכה"><img src="img/photos/pool-2.webp" width="1200" height="900" alt="שולחן ליד הבריכה" loading=lazy></button></div></div>
 </section>
 
-<!-- טרמפולינה: בכל קפיצה טובה עולים גבוה יותר, והנוף נפתח -->
+<!-- החצר: בוחרים מהרשימה, והתמונה הגדולה מתחלפת -->
 <section class="yard" id="yard">
-  <div class="wrap">
-    <div class="ya-h"><h2>קופצים עד שרואים את ים המלח</h2><p class="lead">בחצר יש טרמפולינה ובאנג'י פרטי. לוחצים בכל פעם שהרגליים נוגעות בטרמפולינה, ועולים גבוה יותר. לחיצה באוויר היא סלטה.</p></div>
-    <button type="button" class="tramp" aria-label="טרמפולינה מצוירת. לוחצים כדי לקפוץ"><canvas aria-hidden="true"></canvas><span class="say" aria-live="polite">לוחצים כדי לקפוץ</span></button>
-    <div class="ya-g">
-      <button type="button" class="pic a" data-open="jump" aria-label="הגדלה: הטרמפולינה והבאנג&#x27;י"><img src="img/photos/jump.webp" width="1600" height="847" alt="הטרמפולינה והבאנג&#x27;י" loading=lazy></button><button type="button" class="pic b" data-open="billiard" aria-label="הגדלה: שולחן הביליארד"><img src="img/photos/billiard.webp" width="1326" height="900" alt="שולחן הביליארד" loading=lazy></button><button type="button" class="pic c" data-open="swing,deck-2" aria-label="הגדלה: נדנדה ופינת ישיבה"><img src="img/photos/swing.webp" width="1600" height="847" alt="נדנדה ופינת ישיבה" loading=lazy></button><button type="button" class="pic d" data-open="hammock,garden" aria-label="הגדלה: ערסל בחצר"><img src="img/photos/hammock.webp" width="1600" height="847" alt="ערסל בחצר" loading=lazy></button><button type="button" class="pic e" data-open="deck,oven" aria-label="הגדלה: שולחן אוכל בחוץ"><img src="img/photos/deck.webp" width="1600" height="847" alt="שולחן אוכל בחוץ" loading=lazy></button><button type="button" class="pic f" data-open="play" aria-label="הגדלה: בית משחק לילדים"><img src="img/photos/play.webp" width="1208" height="900" alt="בית משחק לילדים" loading=lazy></button>
-    </div>
-    <p class="ya-n">בחצר יש גם שולחן ביליארד, משחקייה לילדים, ערסלים, כיסאות נדנדה, שולחן אוכל גדול ומנגל.</p>
-  </div>
+  <div class="yd"><button type="button" class="yd-p" data-open="swing,hammock,deck,garden,oven,billiard,jump,play" aria-label="הגדלה: נדנדה ופינת ישיבה"><img class=on src="img/photos/swing.webp" data-k="swing" width="1600" height="847" alt="נדנדה ופינת ישיבה" loading="lazy"><img src="img/photos/hammock.webp" data-k="hammock" width="1600" height="847" alt="ערסל בחצר" loading="lazy"><img src="img/photos/deck.webp" data-k="deck" width="1600" height="847" alt="שולחן אוכל בחוץ" loading="lazy"><img src="img/photos/garden.webp" data-k="garden" width="1600" height="847" alt="כיסאות על הדשא" loading="lazy"><img src="img/photos/oven.webp" data-k="oven" width="1200" height="900" alt="מנגל ותנור בחצר" loading="lazy"><img src="img/photos/billiard.webp" data-k="billiard" width="1326" height="900" alt="שולחן הביליארד" loading="lazy"><img src="img/photos/jump.webp" data-k="jump" width="1600" height="847" alt="הטרמפולינה והבאנג'י" loading="lazy"><img src="img/photos/play.webp" data-k="play" width="1208" height="900" alt="בית משחק לילדים" loading="lazy"></button>
+    <div class="yd-t"><h2>החצר</h2><p class="lead">חצר גדולה ומטופחת, מול הנוף המדברי.</p>
+      <div class="yd-l" role="group" aria-label="מה יש בחצר"><button type="button" data-k="swing" aria-pressed="true">כיסאות נדנדה</button><button type="button" data-k="hammock" aria-pressed="false">ערסלים</button><button type="button" data-k="deck" aria-pressed="false">שולחן אוכל גדול</button><button type="button" data-k="garden" aria-pressed="false">פינות ישיבה</button><button type="button" data-k="oven" aria-pressed="false">מנגל</button><button type="button" data-k="billiard" aria-pressed="false">שולחן ביליארד</button><button type="button" data-k="jump" aria-pressed="false">טרמפולינה ובאנג'י</button><button type="button" data-k="play" aria-pressed="false">משחקייה לילדים</button></div></div></div>
 </section>
 
 <section class="house" id="house">
@@ -208,6 +203,6 @@
   <p>האתר משתמש בעוגיות (Cookies) כדי לשפר את חוויית הגלישה. המשך הגלישה באתר מהווה הסכמה לכך.</p>
   <div class="cookie-btns"><button class="ok">אישור</button><button class="no">דחייה</button></div>
 </div>
-<script src="js/main.js?v=20261224-135142"></script>
+<script src="js/main.js?v=20261224-154254"></script>
 </body>
 </html>
