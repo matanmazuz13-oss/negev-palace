@@ -52,7 +52,8 @@ h1,h2,h3{line-height:1.2;text-wrap:balance}
 
 /* ---------- demo strip, drawer ---------- */
 .strip{position:fixed;inset:0 0 auto;height:var(--strip);z-index:55;background:var(--strip-bg);color:var(--strip-ink);font-size:13.5px;display:flex;align-items:center;justify-content:center;padding:0 12px;line-height:1.2}
-.strip .short{display:none}
+.strip .short{display:none;text-align:center;line-height:1.35}
+@media (max-width:1000px){:root{--strip:44px}.strip .long{display:none}.strip .short{display:block}}
 .burger{display:none;width:48px;height:48px;place-content:center;gap:8px;border-radius:50%}
 .burger i{display:block;width:24px;height:2.5px;border-radius:3px;background:currentColor}
 .drawer{position:fixed;inset:0;z-index:60;visibility:hidden;background:rgb(var(--sh)/0);transition:background .3s,visibility 0s .35s}
@@ -181,7 +182,7 @@ h1,h2,h3{line-height:1.2;text-wrap:balance}
 @media (max-width:1000px) and (min-width:761px){.gal{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){
   body{font-size:17.5px}
-  .strip{font-size:13px}.strip .long{display:none}.strip .short{display:inline}
+  .strip{font-size:13px}
   .steps{left:auto;right:12px;bottom:12px;gap:6px}
   .drop{width:46px;height:46px}
   .dots button{width:38px}
